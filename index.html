@@ -82,7 +82,7 @@ body.day .brand{text-shadow:0 1px 8px rgba(255,255,255,.7);color:#0b1020}
 .stack span{font-family:var(--mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
 .status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.btn{background:var(--amber);color:#1a1100;border:0;border-radius:9px;padding:8px 13px;font-weight:650;cursor:pointer;font-size:14px}
+.btn{display:inline-block;text-decoration:none;background:var(--amber);color:#1a1100;border:0;border-radius:9px;padding:8px 13px;font-weight:650;cursor:pointer;font-size:14px}
 .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.alt:hover{border-color:var(--amber)}
 .crow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel-2)}
@@ -140,10 +140,12 @@ body.focus #back{display:inline-flex}
 /* ---------- edit these ---------- */
 const CONTACT = {
   email: "efroniraz@gmail.com",
-  linkedin: "",
+  linkedin: "linkedin.com/in/razefroni",
   github: "github.com/LilChew"
 };
 
+const RESUME_PDF = "Raz_Efroni_Resume.pdf";
+const hrefOf = k => k==="email" ? "mailto:"+CONTACT.email : "https://"+CONTACT[k];
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function h(tag, props, ...kids){
@@ -958,9 +960,10 @@ function openItem(id){
   const acts = h("div",{class:"acts"});
   if(it.act==="food") acts.append(h("button",{class:"btn",type:"button",onclick:dropFood},"Drop food"));
   if(it.act==="badge") acts.append(h("button",{class:"btn",type:"button",onclick:nextTrack},"Next track"));
-  if(it.act==="resume") acts.append(h("button",{class:"btn",type:"button",onclick:()=>copy(resumeText(),"Resume copied")},"Copy resume as text"));
+  if(it.act==="resume"){ acts.append(h("a",{class:"btn",href:RESUME_PDF,target:"_blank",rel:"noopener"},"Open resume PDF")); acts.append(h("button",{class:"btn alt",type:"button",onclick:()=>copy(resumeText(),"Resume copied")},"Copy as text")); }
   if(it.act==="contact"){
-    ["email","linkedin","github"].forEach(k=>p.append(h("div",{class:"crow"},h("div",{},h("small",{},k),h("span",{},CONTACT[k])),h("button",{class:"btn alt",type:"button",onclick:()=>copy(CONTACT[k],"Copied "+k)},"Copy"))));
+    ["email","linkedin","github"].forEach(k=>p.append(h("div",{class:"crow"},h("div",{},h("small",{},k),h("span",{},CONTACT[k])),h("div",{class:"acts"},h("a",{class:"btn",href:hrefOf(k),target:"_blank",rel:"noopener"},k==="email"?"Email":"Open"),h("button",{class:"btn alt",type:"button",onclick:()=>copy(CONTACT[k],"Copied "+k)},"Copy")))));
+    p.append(h("div",{class:"crow"},h("div",{},h("small",{},"resume"),h("span",{},"Raz_Efroni_Resume.pdf")),h("a",{class:"btn",href:RESUME_PDF,target:"_blank",rel:"noopener"},"Open PDF")));
     acts.append(h("button",{class:"btn",type:"button",onclick:flipCard},"Flip the card"));
   }
   if(acts.children.length) p.append(acts);
